@@ -1,18 +1,19 @@
-# Yaesu FTX-1 固件研究
+# Yaesu FTX-1 Firmware Research
 
-本项目记录 Yaesu FTX-1 的固件逆向、补丁源码和离线验证。当前联合版面向 **日版 DISPLAY V01-10 与 MAIN V01-13 原厂底包**，实现机内 FT8 收发、CW 摩尔斯译码，以及基于 SQ9PD 改版的 SWR SCAN 和分页软键。
+This project documents reverse engineering, patch source code, and offline verification for the Yaesu FTX-1 firmware. The current combined build targets the **Japanese (JA) stock DISPLAY V01-10 and MAIN V01-13 base firmware**, implementing standalone on-radio FT8 RX/TX, CW Morse decoding, as well as SWR SCAN and paged softkeys based on the SQ9PD mod.
 
-从 [复现指南](docs/reproduce.md) 开始。指南提供 PowerShell 命令、固定依赖、输入与输出的 SHA-256，以及可直接交给 AI 工具的任务说明。[AGENTS.md](AGENTS.md) 指向同一流程。
+Start with the [Reproduction Guide](docs/reproduce.md). The guide provides PowerShell commands, pinned dependencies, input and output SHA-256 hashes, and task instructions ready to be handed directly to AI tools. [AGENTS.md](AGENTS.md) points to the same workflow.
 
-| 内容 | 入口 |
+| Contents | Entry Point |
 | --- | --- |
-| 补丁源码、打包工具与回归测试 | [patch](patch/) |
-| FT8、CW_DEC 和 SWR SCAN 操作 | [操作说明](docs/operation.md) |
-| DISPLAY、MAIN 与 IFDSP 逆向 | [分析指南](docs/analysis.md) |
-| 软键与 SWR 协议、绘制、状态机 | [SQ9PD 改版分析](docs/sq9pd-swr-custom-button-analysis.md) |
-| Robot 36 SSTV 预研 | [SSTV 交接](docs/sstv/交接文档.md) |
-| 依赖来源和许可 | [第三方说明](third_party/README.md) |
+| Patch source code, packaging tools, and regression tests | [patch](patch/) |
+| FT8, CW_DEC, and SWR SCAN operation | [Operation Guide](docs/operation.md) |
+| DISPLAY, MAIN, and IFDSP reverse engineering | [Analysis Guide](docs/analysis.md) |
+| Softkey & SWR protocol, rendering, and state machine | [SQ9PD Mod Analysis](docs/sq9pd-swr-custom-button-analysis.md) |
+| Robot 36 SSTV preliminary research | [SSTV Handover](docs/sstv/交接文档.md) |
+| Dependency sources and licenses | [Third-Party Notices](third_party/README.md) |
 
-两份联合版镜像从原厂输入在本地生成，构建哈希与开发工作区的修复版一致。该修复版的实机刷写与射频测量仍待验证。SWR 扫描会发射射频。
+Both combined firmware images are generated locally from stock inputs, and their build hashes match the fixed builds in the development workspace. Real-hardware flashing and RF measurements for this fixed build are still pending verification. SWR scanning transmits RF.
 
-本仓库原创代码和文档采用 [GPLv3](LICENSE)。Yaesu 固件、第三方固件差分、工具链和 Ghidra 工程由复现者在本地准备或生成。
+Original code and documentation in this repository are licensed under [GPLv3](LICENSE). Yaesu firmware, third-party firmware diffs, toolchains, and Ghidra projects are prepared or generated locally by the reproducer.
+
